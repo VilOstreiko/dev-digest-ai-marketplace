@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || { echo \"sdd-engineering: Node.js 22 or later is required, the guard is off\" >&2; exit 1; }; node \"${CLAUDE_PLUGIN_ROOT}/scripts/write-guard.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -19,6 +19,11 @@
       "name": "architecture-review",
       "source": "./plugins/architecture-review",
       "description": "A read-only architecture reviewer for the changes on your branch"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development with agents: spec, plan, code, tests and reviews"
     }
   ]
 }
