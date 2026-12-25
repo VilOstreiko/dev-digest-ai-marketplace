@@ -4,5 +4,11 @@
   "owner": {
     "name": "VilOstreiko"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills: React, Next.js, Fastify, Drizzle, Postgres, zod, architecture, testing and security"
+    }
+  ]
 }
