@@ -2,6 +2,8 @@
 
 A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) from Dev Digest AI. It has no plugins yet.
 
+[Browse the catalog](https://vilostreiko.github.io/dev-digest-ai-marketplace/) to search plugins and see what each one runs on your machine.
+
 ## Install
 
 Add the marketplace once, then install plugins from it by name:
