@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+site/dist/
+site/public/
+site/.fixtures/
+site/test-results/
