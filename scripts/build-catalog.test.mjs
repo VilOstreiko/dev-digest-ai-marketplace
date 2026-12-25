@@ -292,11 +292,12 @@ describe('releases', () => {
     const root = createHistory('history-changelog');
     write(
       join(root, 'plugins/demo/CHANGELOG.md'),
-      '# Changelog\n\n## [Unreleased]\n\n## [1.1.0] - 1999-01-01\n\n- Second\n\n## 1.0\n\n- Wrong\n',
+      '# Changelog\n\n## [Unreleased]\n\n## [1.1.0] - 1999-01-01\n\n- Skills `one`, **two**; `mcp__a__b`\n\n## 1.0\n\n- Wrong\n',
     );
     commit(root, '2026-01-06T10:00:00Z', 'docs(demo): add a changelog');
     const [second, first] = build(root, 'history-changelog').json('data/releases.json');
-    assert.equal(second.text, '- Second');
+    assert.equal(second.text, '- Skills `one`, **two**; `mcp__a__b`');
+    assert.equal(second.summary, 'Skills one, two; mcp a b');
     assert.equal(second.date, '2026-01-05T10:00:00.000Z');
     assert.equal(second.commits, undefined);
     assert.equal(first.text, undefined);

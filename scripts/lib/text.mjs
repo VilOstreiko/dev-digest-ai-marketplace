@@ -13,7 +13,8 @@ export function toPlainText(markdown) {
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
     .replace(/^\s*\|?[\s:|-]+\|?\s*$/gm, ' ')
-    .replace(/(\*\*|__|`|\|)/g, ' ')
+    .replace(/\*\*|`|\b__|__\b/g, '')
+    .replace(/__|\|/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
