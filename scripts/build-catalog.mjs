@@ -2,6 +2,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { createFeed } from './lib/feed.mjs';
 import { resolveInside } from './lib/files.mjs';
 import { CATALOG, git, readJson } from './lib/marketplace.mjs';
 import { readPlugin } from './lib/plugin.mjs';
@@ -9,7 +10,7 @@ import { readReleases, sortReleases } from './lib/releases.mjs';
 import { toPlainText } from './lib/text.mjs';
 
 const TYPES = ['plugin', 'skill', 'agent', 'command', 'hook', 'mcp'];
-const GENERATED = ['catalog.json', 'data', 'content'];
+const GENERATED = ['catalog.json', 'feed.xml', 'data', 'content'];
 
 const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = readJson(join(repositoryRoot, 'site/site.config.json'));
@@ -143,8 +144,10 @@ function build() {
   };
   const releases = sortReleases(results.flatMap((result) => result.releases));
   const documents = results.flatMap((result) => result.documents);
+  const updated = new Date(git('show', '-s', '--format=%cI', 'HEAD').trim()).toISOString();
   return new Map([
     ['catalog.json', JSON.stringify(catalog)],
+    ['feed.xml', createFeed({ ...catalog, releases, updated, siteUrl: site.siteUrl })],
     ['data/search-docs.json', JSON.stringify(documents)],
     ['data/releases.json', JSON.stringify(releases)],
     ...results.flatMap((result) => result.files),

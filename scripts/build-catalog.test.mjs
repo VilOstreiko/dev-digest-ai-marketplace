@@ -210,6 +210,20 @@ describe('fixture marketplace', () => {
     assert.deepEqual(releases[1].commits, ['fix(shared-standards): reword the review rules']);
   });
 
+  test('publishes releases as an Atom feed', () => {
+    const feed = result.read('feed.xml');
+    const releases = result.json('data/releases.json');
+    const site = 'https://vilostreiko.github.io/dev-digest-ai-marketplace/';
+    assert.match(feed, /^<\?xml version="1\.0" encoding="utf-8"\?>\n<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
+    assert.equal(feed.match(/<entry>/g).length, releases.length);
+    assert.ok(feed.includes(`<updated>${releases[0].date}</updated>`));
+    assert.ok(feed.includes('<title>React Toolkit 1.2.0</title>'));
+    assert.ok(feed.includes(`<link href="${site}plugins/react-toolkit"/>`));
+    assert.ok(feed.includes('add &lt;b&gt;markup&lt;/b&gt; &amp; entities'));
+    const ids = [...feed.matchAll(/<id>(.*?)<\/id>/g)].map(([, id]) => id);
+    assert.equal(new Set(ids).size, releases.length + 1);
+  });
+
   test('replaces old output and keeps other files', () => {
     write(join(result.out, 'content/removed/README.md'), 'old');
     write(join(result.out, 'robots.txt'), 'keep');
@@ -288,7 +302,9 @@ describe('edge cases', () => {
   }
 
   test('an empty catalog builds', () => {
-    const { json } = build(createRepository('empty', join(workspace, 'empty')), 'empty');
+    const { json, read } = build(createRepository('empty', join(workspace, 'empty')), 'empty');
+    assert.match(read('feed.xml'), /<updated>\d{4}-\d{2}-\d{2}T/);
+    assert.doesNotMatch(read('feed.xml'), /<entry>/);
     assert.deepEqual(json('catalog.json').plugins, []);
     assert.deepEqual(json('data/search-docs.json'), []);
     assert.deepEqual(json('data/releases.json'), []);
