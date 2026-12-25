@@ -1,0 +1,41 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "description": "Fixture marketplace for tests",
+  "owner": { "name": "Fixture Owner" },
+  "plugins": [
+    {
+      "name": "react-toolkit",
+      "displayName": "React Toolkit",
+      "source": "./plugins/react-toolkit",
+      "description": "Refactor and audit React components"
+    },
+    {
+      "name": "shared-standards",
+      "source": "./plugins/shared-standards",
+      "description": "Team standards as skills"
+    },
+    {
+      "name": "postgres-inspector",
+      "source": "./plugins/postgres-inspector",
+      "description": "Read-only access to Postgres"
+    },
+    {
+      "name": "workbench",
+      "source": "./plugins/workbench",
+      "description": "One of every other component"
+    },
+    {
+      "name": "untrusted-markdown",
+      "source": "./plugins/untrusted-markdown",
+      "description": "Markdown that tries to run code"
+    },
+    {
+      "name": "hosted-elsewhere",
+      "displayName": "Hosted Elsewhere",
+      "source": { "source": "github", "repo": "example-org/hosted-elsewhere" },
+      "description": "A plugin that lives in another repository",
+      "author": { "name": "Example Org" },
+      "keywords": ["external"]
+    }
+  ]
+}

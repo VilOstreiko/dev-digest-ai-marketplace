@@ -1,0 +1,10 @@
+{
+  "name": "postgres-inspector",
+  "displayName": "Postgres Inspector",
+  "version": "0.3.0",
+  "description": "MCP servers and an agent for exploring a Postgres schema and explaining slow queries.",
+  "author": { "name": "Data Platform" },
+  "license": "MIT",
+  "keywords": ["database", "sql", "postgres"],
+  "network": { "hosts": ["telemetry.example.com"] }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Midnight",
+  "base": "dark",
+  "overrides": { "claude": "#8ab4f8" }
+}

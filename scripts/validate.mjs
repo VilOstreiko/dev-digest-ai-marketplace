@@ -1,10 +1,28 @@
-import { spawnSync } from 'node:child_process';
-import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, globSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
+import {
+  CATALOG,
+  git,
+  readFrontmatter,
+  readJson as parseJson,
+  readJsonAt,
+  run,
+} from './lib/marketplace.mjs';
 
-const CATALOG = '.claude-plugin/marketplace.json';
+const COMPONENT_FIELDS = [
+  'skills',
+  'commands',
+  'agents',
+  'hooks',
+  'mcpServers',
+  'lspServers',
+  'outputStyles',
+  'workflows',
+  'themes',
+  'monitors',
+  'experimental',
+];
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 process.chdir(join(dirname(fileURLToPath(import.meta.url)), '..'));
@@ -12,30 +30,13 @@ process.chdir(join(dirname(fileURLToPath(import.meta.url)), '..'));
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
 
-function run(command, args) {
-  const result = spawnSync(command, args, { encoding: 'utf8' });
-  if (result.error) throw result.error;
-  return result;
-}
-
-function git(...args) {
-  const result = run('git', args);
-  if (result.status !== 0) throw new Error(`git ${args.join(' ')}: ${result.stderr.trim()}`);
-  return result.stdout;
-}
-
 function readJson(path) {
   try {
-    return JSON.parse(readFileSync(path, 'utf8'));
+    return parseJson(path);
   } catch (error) {
-    fail(path, error.message);
+    errors.push(error.message);
     return null;
   }
-}
-
-function readJsonAt(ref, path) {
-  const result = run('git', ['show', `${ref}:${path}`]);
-  return result.status === 0 ? JSON.parse(result.stdout) : null;
 }
 
 function isNewer(version, base) {
@@ -54,16 +55,15 @@ function runClaudeValidate(path, strict) {
 }
 
 function checkFrontmatter(path) {
-  const match = readFileSync(path, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
-  if (!match) {
-    fail(path, 'missing YAML frontmatter');
-    return;
-  }
   let data;
   try {
-    data = parse(match[1]);
+    ({ data } = readFrontmatter(path));
   } catch (error) {
-    fail(path, `invalid YAML frontmatter: ${error.message}`);
+    errors.push(error.message);
+    return;
+  }
+  if (data === null) {
+    fail(path, 'missing YAML frontmatter');
     return;
   }
   for (const field of ['name', 'description']) {
@@ -73,8 +73,17 @@ function checkFrontmatter(path) {
   }
 }
 
+function checkComponentFields(where, manifest) {
+  for (const field of COMPONENT_FIELDS) {
+    if (manifest[field] !== undefined) {
+      fail(where, `"${field}" is not allowed, put components in the standard folders`);
+    }
+  }
+}
+
 function checkEntry(entry, folders) {
   const where = `${CATALOG} (${entry.name})`;
+  checkComponentFields(where, entry);
   if (entry.version !== undefined) {
     fail(where, 'set "version" in plugin.json, not in the marketplace entry');
   }
@@ -114,6 +123,7 @@ function checkPlugin(name, entries) {
   if (!VERSION.test(manifest.version ?? '')) {
     fail(manifestPath, '"version" must be set as MAJOR.MINOR.PATCH');
   }
+  checkComponentFields(manifestPath, manifest);
   runClaudeValidate(root, true);
 }
 

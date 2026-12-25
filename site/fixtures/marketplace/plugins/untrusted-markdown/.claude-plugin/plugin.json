@@ -1,0 +1,8 @@
+{
+  "name": "untrusted-markdown",
+  "version": "0.1.0",
+  "description": "A README that tries to run code in the browser. <b>Not bold</b>",
+  "author": { "name": "Fixture <script>alert(1)</script>" },
+  "license": "MIT",
+  "keywords": ["security"]
+}

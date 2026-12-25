@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/setup.mjs", "--quiet"] }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [{ "type": "http", "url": "https://hooks.example.com/pre-tool-use" }]
+      },
+      {
+        "matcher": "Write, Edit",
+        "hooks": [{ "type": "prompt", "prompt": "Does this change touch generated files? $ARGUMENTS" }]
+      }
+    ]
+  },
+  "modules": ["./register.js"]
+}

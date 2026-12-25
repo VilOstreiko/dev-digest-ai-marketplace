@@ -13,6 +13,8 @@ A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/creat
 
 Not sure where to start? Install `sdd-engineering`; the others come with it. Each plugin has its own README and changelog.
 
+[Browse the catalog](https://vilostreiko.github.io/dev-digest-ai-marketplace/) to search plugins and see what each one runs on your machine.
+
 ## Install
 
 Add the marketplace once, then install plugins from it by name:

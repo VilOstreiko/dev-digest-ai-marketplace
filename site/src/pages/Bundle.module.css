@@ -1,0 +1,163 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 26px 22px 80px;
+}
+
+.page p {
+  color: var(--text-dim);
+}
+
+.page p code {
+  color: var(--text);
+  font-size: 0.92em;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.heading h1 {
+  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  background: color-mix(in oklab, var(--kind-command) 12%, var(--bg-elev));
+  border: 1px solid color-mix(in oklab, var(--kind-command) 40%, transparent);
+  border-radius: 12px;
+}
+
+.warning p {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.plugins {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.plugins > li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.plugin {
+  flex: 1;
+  min-width: 0;
+}
+
+.plugin p {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.name a {
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.runs {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font: 11px/1.5 var(--mono);
+}
+
+.remove {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.remove:hover {
+  background: var(--bg-hover);
+}
+
+.setup h2 {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 500;
+}
+
+.switch span {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  background: var(--text-faint);
+  border-radius: 20px;
+  transition: background 0.15s;
+}
+
+.switch span::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.switch[aria-checked='true'] span {
+  background: var(--accent);
+}
+
+.switch[aria-checked='true'] span::before {
+  transform: translateX(16px);
+}

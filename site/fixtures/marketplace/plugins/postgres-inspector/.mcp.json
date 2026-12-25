@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/server.mjs", "--mode", "read only"],
+      "env": { "DATABASE_URL": "${DATABASE_URL}" }
+    },
+    "postgres-docs": {
+      "type": "http",
+      "url": "https://docs.example.com/mcp"
+    }
+  }
+}

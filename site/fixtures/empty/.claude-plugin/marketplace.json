@@ -1,0 +1,6 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "description": "Fixture marketplace without plugins",
+  "owner": { "name": "Fixture Owner" },
+  "plugins": []
+}

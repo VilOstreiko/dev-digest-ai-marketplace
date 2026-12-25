@@ -1,0 +1,10 @@
+[
+  { "date": "2026-01-12T09:00:00Z", "plugin": "shared-standards", "version": "1.0.0", "message": "feat(shared-standards): add review and testing standards" },
+  { "date": "2026-01-15T09:00:00Z", "plugin": "react-toolkit", "version": "1.0.0", "message": "feat(react-toolkit): add the refactoring skill" },
+  { "date": "2026-02-05T09:00:00Z", "plugin": "react-toolkit", "version": "1.1.0", "message": "feat(react-toolkit): add the migrate command" },
+  { "date": "2026-02-18T09:00:00Z", "plugin": "postgres-inspector", "version": "0.3.0", "message": "feat(postgres-inspector): add the first version" },
+  { "date": "2026-02-20T09:00:00Z", "plugin": "workbench", "version": "2.0.0", "message": "feat(workbench): add the first version" },
+  { "date": "2026-02-24T09:00:00Z", "plugin": "untrusted-markdown", "version": "0.1.0", "message": "test(untrusted-markdown): add <b>markup</b> & entities" },
+  { "date": "2026-03-01T09:00:00Z", "plugin": "shared-standards", "version": "1.0.1", "message": "fix(shared-standards): reword the review rules" },
+  { "date": "2026-03-10T09:00:00Z", "plugin": "react-toolkit", "version": "1.2.0", "message": "feat(react-toolkit): add the audit skill" }
+]

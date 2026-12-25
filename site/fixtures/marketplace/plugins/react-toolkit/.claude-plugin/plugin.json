@@ -1,0 +1,10 @@
+{
+  "name": "react-toolkit",
+  "version": "1.2.0",
+  "description": "Skills, an agent and a formatter hook for refactoring React code: split components, migrate to hooks and audit accessibility.",
+  "author": { "name": "Frontend Guild" },
+  "license": "MIT",
+  "keywords": ["react", "frontend", "refactoring", "hooks"],
+  "engines": { "claude-code": ">=2.1.323" },
+  "dependencies": [{ "name": "shared-standards", "version": "^1.0.0" }, "design-tokens@another-marketplace"]
+}
