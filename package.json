@@ -1,0 +1,15 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
