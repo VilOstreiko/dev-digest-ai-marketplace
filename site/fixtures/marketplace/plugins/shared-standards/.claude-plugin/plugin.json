@@ -1,0 +1,9 @@
+{
+  "name": "shared-standards",
+  "displayName": "Shared Standards",
+  "version": "1.0.1",
+  "description": "Team standards for code review, testing and API design, written as skills.",
+  "author": { "name": "Platform Team" },
+  "license": "MIT",
+  "keywords": ["standards", "testing", "code-review"]
+}

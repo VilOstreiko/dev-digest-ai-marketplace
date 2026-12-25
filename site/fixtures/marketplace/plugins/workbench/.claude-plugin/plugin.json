@@ -1,0 +1,9 @@
+{
+  "name": "workbench",
+  "displayName": "Workbench",
+  "version": "2.0.0",
+  "description": "Language server, monitor, mod, output style, theme and workflow in one plugin.",
+  "author": { "name": "Developer Experience" },
+  "license": "Apache-2.0",
+  "keywords": ["productivity", "hooks", "testing"]
+}
