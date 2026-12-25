@@ -40,7 +40,7 @@
   padding: 3px 9px;
   background: color-mix(in oklab, var(--accent) 12%, transparent);
   border-radius: 6px;
-  color: var(--accent);
+  color: color-mix(in oklab, var(--accent) 80%, var(--text));
   font-size: 13px;
   overflow-wrap: anywhere;
 }

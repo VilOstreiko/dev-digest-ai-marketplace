@@ -44,6 +44,10 @@ function toLink({ node: _, children, ...props }: ComponentProps<'a'> & { node?: 
   return props.href ? <a {...props}>{children}</a> : children;
 }
 
+function toCheckbox({ node: _, ...props }: ComponentProps<'input'> & { node?: unknown }) {
+  return <input aria-label={props.checked ? 'Done' : 'Not done'} {...props} />;
+}
+
 const components: Components = {
   a: toLink,
   h1: 'h3',
@@ -54,6 +58,7 @@ const components: Components = {
   pre: toPreview,
   table: toTable,
   img: toImage,
+  input: toCheckbox,
 };
 
 function resolveUrl(url: string, attribute: string, sourceUrl?: string): string {
