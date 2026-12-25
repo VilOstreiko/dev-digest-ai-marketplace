@@ -80,6 +80,11 @@
   border-radius: 12px;
 }
 
+.note h2 {
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
 .note + .note {
   margin-top: 12px;
 }
