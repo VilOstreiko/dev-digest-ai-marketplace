@@ -1,0 +1,23 @@
+.type,
+.version {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--kind) 15%, transparent);
+  color: var(--kind);
+  font: 600 11px/1.5 var(--mono);
+  white-space: nowrap;
+}
+
+.version {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kind);
+}

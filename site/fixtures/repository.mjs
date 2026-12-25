@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const FIXTURES = import.meta.dirname;
@@ -19,7 +19,9 @@ export function commit(repository, date, message) {
     GIT_COMMITTER_DATE: date,
   };
   const options = { cwd: repository, env, stdio: ['ignore', 'ignore', 'inherit'] };
-  execFileSync('git', ['init', '--quiet', '--initial-branch=master'], options);
+  if (!existsSync(join(repository, '.git'))) {
+    execFileSync('git', ['init', '--quiet', '--initial-branch=master'], options);
+  }
   execFileSync('git', ['add', '--all'], options);
   execFileSync('git', ['commit', '--quiet', '--allow-empty', `--message=${message}`], options);
 }

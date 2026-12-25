@@ -1,0 +1,38 @@
+{
+  "name": "dev-digest-ai-marketplace-site",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node ../scripts/build-catalog.mjs && vite",
+    "dev:fixtures": "node scripts/build-fixtures.mjs marketplace && vite --mode fixture-marketplace",
+    "build": "node ../scripts/build-catalog.mjs && npm run typecheck && vite build && node scripts/write-routes.mjs dist",
+    "build:fixtures": "node scripts/build-fixtures.mjs --dist marketplace empty",
+    "preview": "node tests/server.mjs dist 4170",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "minisearch": "^7.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router": "^8.5.5",
+    "remark-gfm": "^4.0.1",
+    "stemmer": "^2.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

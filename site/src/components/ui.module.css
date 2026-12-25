@@ -1,0 +1,70 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+.primary {
+  composes: button;
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: color-mix(in oklab, var(--accent) 88%, var(--text));
+}
+
+.notice {
+  padding: 54px 24px;
+  background: var(--bg-elev);
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.notice h1,
+.notice h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.notice p {
+  max-width: 420px;
+  margin: 0 auto 20px;
+  color: var(--text-dim);
+}
+
+.emoji {
+  margin-bottom: 10px;
+  font-size: 34px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.narrow {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 22px 80px;
+}
