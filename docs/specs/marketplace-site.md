@@ -90,9 +90,10 @@ Its text is the `## <version>` section of the plugin's `CHANGELOG.md`, in the [K
 "Copy install" copies one command that also adds the marketplace:
 
 ```
-/plugin install <plugin> --marketplace VilOstreiko/dev-digest-ai-marketplace
+/plugin install <plugin> --marketplace https://github.com/VilOstreiko/dev-digest-ai-marketplace.git
 ```
 
+- Every command and setting uses the full HTTPS address. With `owner/repo`, Claude Code looks up release tags over SSH and warns people who have no SSH key for GitHub.
 - It needs Claude Code 2.1.275 or later. Say so next to the command on plugin and artifact pages.
 - Show `>` before Claude Code commands and `$` before shell commands. Never copy the prompt sign.
 - After copying, the button reads "Copied ✓" for 2 seconds and a toast appears.
@@ -172,7 +173,7 @@ All releases, newest first: version, date, plugin and text. "Subscribe" links to
 ### Get started
 
 1. **Install a plugin.** The one-command install, which also adds the marketplace.
-2. **Or browse first.** `/plugin marketplace add VilOstreiko/dev-digest-ai-marketplace`, then pick a plugin in `/plugin`.
+2. **Or browse first.** `/plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git`, then pick a plugin in `/plugin`.
 3. **Keep it updated.** `claude plugin update <plugin>@dev-digest-ai-marketplace`, then `/reload-plugins`. Or turn on auto-update in `/plugin` → **Marketplaces**.
 
 Below the steps, explain that `marketplace update` run in the shell refreshes only the list of plugins, not the installed ones, and how to add the marketplace on claude.ai and in Cowork. The commands use the first plugin in the catalog, or `<plugin>` while it is empty.
@@ -193,7 +194,7 @@ A shared link shows its own selection and replaces the visitor's only after "Use
 {
   "extraKnownMarketplaces": {
     "dev-digest-ai-marketplace": {
-      "source": { "source": "github", "repo": "VilOstreiko/dev-digest-ai-marketplace" }
+      "source": { "source": "git", "url": "https://github.com/VilOstreiko/dev-digest-ai-marketplace.git" }
     }
   },
   "enabledPlugins": {
@@ -205,7 +206,7 @@ A shared link shows its own selection and replaces the visitor's only after "Use
 The Team project tab also has to say:
 
 - Add these keys to the existing `.claude/settings.json`. Don't replace the file.
-- The file turns the plugins on but doesn't download them. Each teammate also runs `claude plugin install <plugin>@dev-digest-ai-marketplace --scope project`.
+- The file turns the plugins on but doesn't download them. Each teammate also runs `claude plugin marketplace add …` once, then `claude plugin install <plugin>@dev-digest-ai-marketplace --scope project` for each plugin. Without the first command, the shell doesn't know the marketplace.
 
 An "Auto-update" switch adds `"autoUpdate": true` to the marketplace.
 
