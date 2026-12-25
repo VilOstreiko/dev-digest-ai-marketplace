@@ -13,6 +13,8 @@ It is for developers who want larger features from Claude Code without losing tr
 
 This also installs the [three plugins it depends on](#dependencies). Then run `/reload-plugins` or restart Claude Code.
 
+Auto-update is off by default. To get new versions automatically, open `/plugin`, go to **Marketplaces**, select `dev-digest-ai-marketplace` and turn on auto-update.
+
 ## How it works together
 
 ```mermaid
