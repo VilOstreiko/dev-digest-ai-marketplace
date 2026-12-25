@@ -1,6 +1,6 @@
 # Marketplace site
 
-Status: approved, not implemented.
+Status: implemented.
 
 A static catalog of this marketplace on GitHub Pages. People search everything in `plugins/` by keyword, see the matches as cards, check what a plugin runs on their machine and copy the install command.
 
@@ -54,7 +54,7 @@ All of them are generated into `site/public/` and ignored by git. `catalog.json`
 
 There are six artifact types: `plugin`, `skill`, `agent`, `command`, `hook` and `mcp`.
 
-Each artifact has `id`, `type`, `name`, `displayName`, `description`, `plugin`, `version`, `updated`, `author`, `keywords`, `invocation`, `tools`, `path`, `sourceUrl` and `contentUrl`. Fields that don't apply are left out.
+Each artifact has `id`, `type`, `name`, `displayName`, `description`, `plugin`, `version`, `updated`, `author`, `keywords`, `invocation`, `tools`, `path`, `sourceUrl` and `contentUrl`. Artifacts inside a plugin also have `slug`, their name in the URL, and hooks and MCP servers have `config`. Fields that don't apply are left out.
 
 | Field | Source |
 | :- | :- |
@@ -109,7 +109,7 @@ Its text is the `## <version>` section of the plugin's `CHANGELOG.md`, in the [K
 | `/get-started` | Get started |
 | `/bundle?plugins=a,b` | Bundle |
 
-Every screen has a sticky header with the logo and name, a search field, the ⌘K button, the theme switch, "Bundle (n)" and a GitHub link.
+Every screen has a sticky header with the logo and name, a search field, the ⌘K button, the theme switch, "Bundle (n)" and a GitHub link. A footer links to Get started, What's new, `CONTRIBUTING.md`, Security and GitHub.
 
 ### Home
 
@@ -246,7 +246,7 @@ Dark is the default theme. The switch saves the visitor's choice.
   --accent-fg: #ffffff;
   --kind-plugin: oklch(0.5 0.16 255);
   --kind-skill: oklch(0.48 0.12 158);
-  --kind-agent: oklch(0.52 0.16 305);
+  --kind-agent: oklch(0.51 0.16 305);
   --kind-command: oklch(0.48 0.13 55);
   --kind-hook: oklch(0.48 0.12 132);
   --kind-mcp: oklch(0.5 0.17 20);
