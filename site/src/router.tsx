@@ -15,6 +15,8 @@ export const router = createBrowserRouter(
           children: [
             { index: true, element: <Home /> },
             { path: 'search', element: <Search /> },
+            { path: 'plugins/:plugin', lazy: () => import('./pages/Plugin') },
+            { path: 'plugins/:plugin/:type/:name', lazy: () => import('./pages/Artifact') },
             { path: '*', element: <NotFound /> },
           ],
         },

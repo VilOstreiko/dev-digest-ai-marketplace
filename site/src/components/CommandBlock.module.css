@@ -1,0 +1,60 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.block {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #ccffee;
+  font: 13px/20px var(--mono);
+}
+
+.line {
+  display: flex;
+  gap: 10px;
+  min-height: 20px;
+}
+
+.line code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prompt {
+  color: #858d9b;
+  user-select: none;
+}
+
+.copy {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 18px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  color: var(--accent-fg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.copy:hover {
+  background: color-mix(in oklab, var(--accent) 88%, var(--text));
+}
+
+@media (max-width: 599px) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .block {
+    flex: none;
+  }
+}
