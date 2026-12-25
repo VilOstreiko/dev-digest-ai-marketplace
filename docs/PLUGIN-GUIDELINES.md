@@ -8,6 +8,7 @@ Rules marked **CI** are enforced by `npm run validate`. The reviewer checks the 
 plugins/my-plugin/
   .claude-plugin/plugin.json
   README.md
+  CHANGELOG.md
   skills/<skill>/SKILL.md
   agents/<agent>.md
   hooks/hooks.json
@@ -15,7 +16,7 @@ plugins/my-plugin/
   scripts/
 ```
 
-`plugin.json` and `README.md` are required (**CI**). Add only the other parts you use.
+`plugin.json` and `README.md` are required (**CI**). `CHANGELOG.md` lists the [releases](RELEASES.md#release-a-plugin) of the plugin. Add only the other parts you use.
 
 - Only `plugin.json` goes inside `.claude-plugin/`. Components saved there don't load.
 - Don't add a top-level `bin/` (**CI**). claude.ai and Cowork reject it. Use `scripts/`.
