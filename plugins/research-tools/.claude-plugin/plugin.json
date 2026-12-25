@@ -1,6 +1,6 @@
 {
   "name": "research-tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A read-only researcher agent that answers one concrete question from your repository or the web, with evidence",
   "author": { "name": "VilOstreiko" },
   "license": "MIT",

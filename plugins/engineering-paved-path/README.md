@@ -10,7 +10,7 @@ It is for two audiences:
 ## Install
 
 ```
-/plugin marketplace add VilOstreiko/dev-digest-ai-marketplace
+/plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git
 /plugin install engineering-paved-path@dev-digest-ai-marketplace
 ```
 

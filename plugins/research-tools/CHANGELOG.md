@@ -2,6 +2,10 @@
 
 Versions follow [SemVer](https://semver.org). The newest release is first.
 
+## 1.0.1 (2026-12-25)
+
+- The README installs the marketplace by its HTTPS address, so no SSH key for GitHub is needed.
+
 ## 1.0.0 (2026-12-25)
 
 First release:

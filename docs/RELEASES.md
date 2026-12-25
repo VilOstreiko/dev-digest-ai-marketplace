@@ -76,7 +76,7 @@ Add the marketplace at a release tag instead of the latest state:
 
 ```bash
 claude plugin marketplace remove dev-digest-ai-marketplace
-claude plugin marketplace add "VilOstreiko/dev-digest-ai-marketplace#my-plugin--v1.2.0"
+claude plugin marketplace add "https://github.com/VilOstreiko/dev-digest-ai-marketplace.git#my-plugin--v1.2.0"
 claude plugin install my-plugin@dev-digest-ai-marketplace
 ```
 
