@@ -33,6 +33,8 @@ async function findProblems(page: Page) {
   return violations.flatMap(({ id, nodes }) => nodes.map(({ html, any }) => [id, html, any[0]?.message]));
 }
 
+const useLongShortcut = () => Object.defineProperty(navigator, 'platform', { value: 'Win32' });
+
 const findOverflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
@@ -54,6 +56,7 @@ for (const theme of ['dark', 'light']) {
         await page.setViewportSize({ width, height: 800 });
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+        await page.addInitScript(useLongShortcut);
         for (const url of group) {
           await open(page, url);
           await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
@@ -67,6 +70,7 @@ for (const theme of ['dark', 'light']) {
   test(`open layers are accessible: ${theme}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+    await page.addInitScript(useLongShortcut);
     await open(page, './');
     await page.keyboard.press('ControlOrMeta+k');
     await expect(page.getByRole('option')).toHaveCount(8);
