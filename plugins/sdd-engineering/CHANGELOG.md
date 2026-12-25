@@ -1,0 +1,14 @@
+# Changelog
+
+Versions follow [SemVer](https://semver.org). The newest release is first.
+
+## 1.0.0 (2026-12-25)
+
+First release:
+
+- agents `spec-creator`, `implementation-planner`, `implementer`, `test-writer` and `plan-verifier`;
+- skills `run-plan`, `workflow-retro`, `spec-writing` and `spec-analysis`;
+- hooks that limit what each agent can write and run;
+- six evals.
+
+Requires `engineering-paved-path`, `research-tools` and `architecture-review`, each `^1.0.0`.

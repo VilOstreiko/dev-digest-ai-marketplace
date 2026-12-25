@@ -1,0 +1,13 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development with agents: from a feature idea to a spec, a plan, tested code and independent reviews",
+  "author": { "name": "VilOstreiko" },
+  "license": "MIT",
+  "keywords": ["spec-driven-development", "agents", "planning", "testing", "review", "workflow"],
+  "dependencies": [
+    { "name": "engineering-paved-path", "version": "^1.0.0" },
+    { "name": "research-tools", "version": "^1.0.0" },
+    { "name": "architecture-review", "version": "^1.0.0" }
+  ]
+}

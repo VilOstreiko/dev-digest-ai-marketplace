@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || { echo \"architecture-review: Node.js 22 or later is required, the guard is off\" >&2; exit 1; }; node \"${CLAUDE_PLUGIN_ROOT}/scripts/readonly-guard.mjs\" --agent architecture-review:architecture-reviewer --checks",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

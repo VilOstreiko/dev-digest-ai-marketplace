@@ -1,0 +1,9 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "A read-only architecture reviewer that checks a change against your project's rules and proven layering skills",
+  "author": { "name": "VilOstreiko" },
+  "license": "MIT",
+  "keywords": ["architecture", "review", "agent", "read-only"],
+  "dependencies": [{ "name": "engineering-paved-path", "version": "^1.0.0" }]
+}
