@@ -14,6 +14,11 @@
       "name": "research-tools",
       "source": "./plugins/research-tools",
       "description": "A read-only researcher agent that answers one concrete question with evidence"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "A read-only architecture reviewer for the changes on your branch"
     }
   ]
 }
