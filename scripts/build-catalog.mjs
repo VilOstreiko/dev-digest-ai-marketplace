@@ -4,13 +4,14 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createFeed } from './lib/feed.mjs';
 import { resolveInside } from './lib/files.mjs';
+import { createLlmsText } from './lib/llms.mjs';
 import { CATALOG, git, readJson } from './lib/marketplace.mjs';
 import { readPlugin } from './lib/plugin.mjs';
 import { readReleases, sortReleases } from './lib/releases.mjs';
 import { toPlainText } from './lib/text.mjs';
 
 const TYPES = ['plugin', 'skill', 'agent', 'command', 'hook', 'mcp'];
-const GENERATED = ['catalog.json', 'feed.xml', 'data', 'content'];
+const GENERATED = ['catalog.json', 'feed.xml', 'llms.txt', 'data', 'content'];
 
 const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = readJson(join(repositoryRoot, 'site/site.config.json'));
@@ -148,6 +149,7 @@ function build() {
   return new Map([
     ['catalog.json', JSON.stringify(catalog)],
     ['feed.xml', createFeed({ ...catalog, releases, updated, siteUrl: site.siteUrl })],
+    ['llms.txt', createLlmsText({ ...catalog, siteUrl: site.siteUrl })],
     ['data/search-docs.json', JSON.stringify(documents)],
     ['data/releases.json', JSON.stringify(releases)],
     ...results.flatMap((result) => result.files),

@@ -224,6 +224,17 @@ describe('fixture marketplace', () => {
     assert.equal(new Set(ids).size, releases.length + 1);
   });
 
+  test('describes every artifact in llms.txt with a link that works', () => {
+    const text = result.read('llms.txt');
+    const site = 'https://vilostreiko.github.io/dev-digest-ai-marketplace/';
+    assert.match(text, /^# dev-digest-ai-marketplace\n/);
+    assert.ok(text.includes('/plugin install react-toolkit --marketplace VilOstreiko/dev-digest-ai-marketplace'));
+    assert.equal(text.match(/^- /gm).length, catalog.plugins.length + catalog.artifacts.length);
+    const pages = [...text.matchAll(/\]\((https:\/\/vilostreiko[^)]+)\)/g)].map(([, url]) => url);
+    assert.equal(pages.length, [...catalog.plugins, ...catalog.artifacts].filter(({ contentUrl }) => contentUrl).length);
+    pages.forEach((url) => assert.ok(existsSync(join(result.out, decodeURI(url.slice(site.length)))), url));
+  });
+
   test('replaces old output and keeps other files', () => {
     write(join(result.out, 'content/removed/README.md'), 'old');
     write(join(result.out, 'robots.txt'), 'keep');
@@ -305,6 +316,7 @@ describe('edge cases', () => {
     const { json, read } = build(createRepository('empty', join(workspace, 'empty')), 'empty');
     assert.match(read('feed.xml'), /<updated>\d{4}-\d{2}-\d{2}T/);
     assert.doesNotMatch(read('feed.xml'), /<entry>/);
+    assert.match(read('llms.txt'), /There are no plugins yet/);
     assert.deepEqual(json('catalog.json').plugins, []);
     assert.deepEqual(json('data/search-docs.json'), []);
     assert.deepEqual(json('data/releases.json'), []);
