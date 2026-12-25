@@ -58,7 +58,7 @@ The [manifest reference](https://code.claude.com/docs/en/plugins/manifest-refere
 
 ## Changelog
 
-`CHANGELOG.md` in the plugin root is optional. The catalog shows its `## <version>` sections as release notes, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. A version without a section gets the titles of its commits instead.
+The catalog shows the `## <version>` sections of `CHANGELOG.md` as release notes, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. A version without a section gets the titles of its commits instead.
 
 ## Dependencies
 
