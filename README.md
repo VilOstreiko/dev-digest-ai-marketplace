@@ -20,7 +20,7 @@ Not sure where to start? Install `sdd-engineering`; the others come with it. Eac
 Add the marketplace once, then install plugins from it by name:
 
 ```
-/plugin marketplace add VilOstreiko/dev-digest-ai-marketplace
+/plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git
 /plugin install sdd-engineering@dev-digest-ai-marketplace
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "architecture-review",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A read-only architecture reviewer that checks a change against your project's rules and proven layering skills",
   "author": { "name": "VilOstreiko" },
   "license": "MIT",

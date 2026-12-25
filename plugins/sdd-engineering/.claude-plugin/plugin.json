@@ -1,6 +1,6 @@
 {
   "name": "sdd-engineering",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Spec-driven development with agents: from a feature idea to a spec, a plan, tested code and independent reviews",
   "author": { "name": "VilOstreiko" },
   "license": "MIT",

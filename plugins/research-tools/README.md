@@ -7,7 +7,7 @@ Use it when an answer needs reading many files or several documentation pages, a
 ## Install
 
 ```
-/plugin marketplace add VilOstreiko/dev-digest-ai-marketplace
+/plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git
 /plugin install research-tools@dev-digest-ai-marketplace
 ```
 
