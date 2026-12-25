@@ -7,7 +7,7 @@ It is for teams that want this check before a pull request, done by a reviewer t
 ## Install
 
 ```
-/plugin marketplace add VilOstreiko/dev-digest-ai-marketplace
+/plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git
 /plugin install architecture-review@dev-digest-ai-marketplace
 ```
 

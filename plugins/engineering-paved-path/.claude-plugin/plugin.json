@@ -1,6 +1,6 @@
 {
   "name": "engineering-paved-path",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared engineering skills for TypeScript web projects: React, Next.js, Fastify, Drizzle, Postgres, zod, architecture, testing, security and diagrams",
   "author": { "name": "VilOstreiko" },
   "license": "MIT",

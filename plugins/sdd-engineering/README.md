@@ -7,7 +7,7 @@ It is for developers who want larger features from Claude Code without losing tr
 ## Install
 
 ```
-/plugin marketplace add VilOstreiko/dev-digest-ai-marketplace
+/plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git
 /plugin install sdd-engineering@dev-digest-ai-marketplace
 ```
 
