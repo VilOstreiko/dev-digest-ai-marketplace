@@ -30,7 +30,7 @@ push to master → scripts/build-catalog.mjs → site/public → vite build → 
 | :- | :- |
 | Generator | `scripts/build-catalog.mjs`, Node.js 22, with `yaml` as its only dependency. Takes `--root` and `--out` |
 | Shared code | Move `git`, `readJson` and the frontmatter parsing from `scripts/validate.mjs` to `scripts/lib/marketplace.mjs`. The validator and the generator both use it |
-| Site | `site/`: React, Vite, TypeScript, React Router, MiniSearch, `stemmer`, react-markdown. It has its own `package.json` and lock file, so the root `npm ci` stays small |
+| Site | `site/`: React, Vite, TypeScript, React Router, MiniSearch, `stemmer`, react-markdown, Mermaid. It has its own `package.json` and lock file, so the root `npm ci` stays small |
 | Styles | CSS Modules, with the design tokens in `tokens.css` |
 | Fonts | IBM Plex Sans and IBM Plex Mono from `@fontsource`, served by the site |
 | URL | `https://vilostreiko.github.io/dev-digest-ai-marketplace/`, so Vite `base` is `/dev-digest-ai-marketplace/` |
@@ -162,6 +162,8 @@ In this order: name, version, compatibility, description, author and date; insta
 Breadcrumbs, type, name, invocation, description, tools, the install command with "Installs the whole *X* plugin", and the documentation. A hook or an MCP server shows its configuration instead of documentation.
 
 Markdown is rendered in full. Relative links and images point to GitHub. Raw HTML isn't rendered.
+
+A `mermaid` code block is drawn as a diagram in the colors of the current theme, with its source below. Mermaid is a separate download that starts only when a page has a diagram. If the diagram has an error or Mermaid doesn't load, the source stays visible.
 
 ### What's new
 
@@ -311,5 +313,5 @@ Dark is the default theme. The switch saves the visitor's choice.
 - **Real data only:** a build from the repository root lists exactly the plugins in `marketplace.json` and contains nothing from the fixtures.
 - **Search:** a list of queries with the expected first result, including a full sentence, a typo, only filler words and Cyrillic.
 - **Browser tests** run with Playwright on the built site under its real `base`: search to card to copied command, a direct link to a skill, the palette by keyboard, a shared bundle, the empty catalog, a 360px screen, both themes and axe.
-- **Untrusted Markdown:** a `<script>` and a `javascript:` link in a fixture README do nothing.
+- **Untrusted Markdown:** a `<script>` and a `javascript:` link in a fixture README do nothing, in the text and in a Mermaid diagram.
 - **By hand, once the first plugin exists:** the copied command installs it on a machine without this marketplace, and the Team project settings work in a clean repository.
