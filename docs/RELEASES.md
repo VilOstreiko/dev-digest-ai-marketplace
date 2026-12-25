@@ -16,7 +16,7 @@ While a plugin is at `0.x`, a MINOR release may break things. Move to `1.0.0` wh
 
 ## Release a plugin
 
-1. Raise `version` in `plugin.json` and merge the pull request. Users can get the new version from this moment.
+1. Raise `version` in `plugin.json`, add the version, its date and the changes to the top of the plugin's `CHANGELOG.md`, and merge the pull request. Users can get the new version from this moment.
 2. Tag the merged commit from an up-to-date `master`:
 
    ```bash

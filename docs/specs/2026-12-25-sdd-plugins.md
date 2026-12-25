@@ -54,6 +54,7 @@ flowchart LR
 4. **Guards.** Claude Code ignores `hooks` in a plugin's agent files. Each plugin with restricted agents ships `hooks/hooks.json`. The guard script acts only when `agent_type` is one of the plugin's own agents.
 5. **No connectors.** `spec-creator` lists no MCP tools, because their names differ between users. The main session passes design and ticket content as text or files.
 6. **Rewritten Next.js skill.** The original has no license and its publisher withdrew it, so `next-best-practices` is written from the official documentation.
+7. **Reference files.** Claude Code asks before it reads a file outside the project, and a background agent cannot answer. Skills with reference files list `Read(/${CLAUDE_SKILL_DIR}/**)` in `allowed-tools`, so they can read their own folder and nothing else.
 
 ## Acceptance criteria
 
