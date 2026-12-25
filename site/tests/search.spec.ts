@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const INSTALL = '/plugin install react-toolkit --marketplace VilOstreiko/dev-digest-ai-marketplace';
+const INSTALL = '/plugin install react-toolkit --marketplace https://github.com/VilOstreiko/dev-digest-ai-marketplace.git';
 const readClipboard = () => navigator.clipboard.readText();
 
 test('goes from a query on Home to a copied command', async ({ page }) => {

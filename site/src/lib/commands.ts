@@ -4,12 +4,14 @@ type Marketplace = Catalog['marketplace'];
 
 export const MINIMUM_VERSION = '2.1.275';
 
-export const toInstallCommand = ({ repository }: Marketplace, plugin: string) =>
-  `/plugin install ${plugin} --marketplace ${repository}`;
+const toAddress = ({ url }: Marketplace) => `${url}.git`;
 
-export const toSessionCommands = ({ name, repository }: Marketplace, plugins: string[]) => [
-  `/plugin marketplace add ${repository}`,
-  ...plugins.map((plugin) => `/plugin install ${plugin}@${name}`),
+export const toInstallCommand = (marketplace: Marketplace, plugin: string) =>
+  `/plugin install ${plugin} --marketplace ${toAddress(marketplace)}`;
+
+export const toSessionCommands = (marketplace: Marketplace, plugins: string[]) => [
+  `/plugin marketplace add ${toAddress(marketplace)}`,
+  ...plugins.map((plugin) => `/plugin install ${plugin}@${marketplace.name}`),
 ];
 
 export const toShellCommands = (marketplace: Marketplace, plugins: string[]) =>
@@ -18,18 +20,21 @@ export const toShellCommands = (marketplace: Marketplace, plugins: string[]) =>
 export const toUpdateCommand = ({ name }: Marketplace, plugin: string) =>
   `claude plugin update ${plugin}@${name}`;
 
-export const toProjectCommands = ({ name }: Marketplace, plugins: string[]) =>
-  plugins.map((plugin) => `claude plugin install ${plugin}@${name} --scope project`);
+export const toProjectCommands = (marketplace: Marketplace, plugins: string[]) => {
+  const [add, ...installs] = toShellCommands(marketplace, plugins);
+  return [add, ...installs.map((command) => `${command} --scope project`)];
+};
 
 export function toProjectSettings(
-  { name, repository }: Marketplace,
+  marketplace: Marketplace,
   plugins: string[],
   autoUpdate: boolean,
 ): string {
+  const { name } = marketplace;
   const settings = {
     extraKnownMarketplaces: {
       [name]: {
-        source: { source: 'github', repo: repository },
+        source: { source: 'git', url: toAddress(marketplace) },
         ...(autoUpdate && { autoUpdate: true }),
       },
     },

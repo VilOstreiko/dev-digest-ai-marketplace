@@ -21,7 +21,7 @@ test('collects plugins and copies the setup for all of them', async ({ page }) =
   await page.getByRole('button', { name: 'Copy all' }).click();
   expect(await readClipboard(page)).toBe(
     [
-      'claude plugin marketplace add VilOstreiko/dev-digest-ai-marketplace',
+      'claude plugin marketplace add https://github.com/VilOstreiko/dev-digest-ai-marketplace.git',
       'claude plugin install react-toolkit@dev-digest-ai-marketplace',
       'claude plugin install shared-standards@dev-digest-ai-marketplace',
     ].join('\n'),
@@ -33,6 +33,8 @@ test('collects plugins and copies the setup for all of them', async ({ page }) =
   const settings = JSON.parse(await readClipboard(page));
   expect(settings.extraKnownMarketplaces['dev-digest-ai-marketplace'].autoUpdate).toBe(true);
   expect(Object.keys(settings.enabledPlugins)).toHaveLength(2);
+  await page.getByRole('button', { name: 'Copy all commands for teammates' }).click();
+  expect(await readClipboard(page)).toContain('claude plugin marketplace add https://');
 
   await page.getByRole('button', { name: 'Copy link' }).click();
   expect(await readClipboard(page)).toMatch(/\/dev-digest-ai-marketplace\/bundle\?plugins=react-toolkit,shared-standards$/);
@@ -67,6 +69,6 @@ test('Get started uses the first plugin of the catalog', async ({ page }) => {
   await page.goto('get-started');
   await page.getByRole('button', { name: 'Copy the install command' }).click();
   expect(await readClipboard(page)).toBe(
-    '/plugin install react-toolkit --marketplace VilOstreiko/dev-digest-ai-marketplace',
+    '/plugin install react-toolkit --marketplace https://github.com/VilOstreiko/dev-digest-ai-marketplace.git',
   );
 });

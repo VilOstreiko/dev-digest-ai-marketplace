@@ -228,7 +228,7 @@ describe('fixture marketplace', () => {
     const text = result.read('llms.txt');
     const site = 'https://vilostreiko.github.io/dev-digest-ai-marketplace/';
     assert.match(text, /^# dev-digest-ai-marketplace\n/);
-    assert.ok(text.includes('/plugin install react-toolkit --marketplace VilOstreiko/dev-digest-ai-marketplace'));
+    assert.ok(text.includes('/plugin install react-toolkit --marketplace https://github.com/VilOstreiko/dev-digest-ai-marketplace.git'));
     assert.equal(text.match(/^- /gm).length, catalog.plugins.length + catalog.artifacts.length);
     const pages = [...text.matchAll(/\]\((https:\/\/vilostreiko[^)]+)\)/g)].map(([, url]) => url);
     assert.equal(pages.length, [...catalog.plugins, ...catalog.artifacts].filter(({ contentUrl }) => contentUrl).length);

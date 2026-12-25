@@ -18,7 +18,7 @@ function toItem({ type, displayName, description, invocation, contentUrl, source
 }
 
 export function createLlmsText({ marketplace, plugins, artifacts, siteUrl }) {
-  const toInstall = (plugin) => `/plugin install ${plugin} --marketplace ${marketplace.repository}`;
+  const toInstall = (plugin) => `/plugin install ${plugin} --marketplace ${marketplace.url}.git`;
   const sections = plugins.map((plugin) => {
     const items = [plugin, ...artifacts.filter((artifact) => artifact.plugin === plugin.name)];
     return [
