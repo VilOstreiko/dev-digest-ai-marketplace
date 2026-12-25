@@ -1,6 +1,7 @@
-import type { ComponentProps } from 'react';
+import { isValidElement, type ComponentProps } from 'react';
 import ReactMarkdown, { defaultUrlTransform, type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { Diagram } from './Diagram';
 import styles from './Markdown.module.css';
 
 interface MarkdownNode {
@@ -25,6 +26,10 @@ function removeComments() {
 }
 
 function toPreview({ node: _, ...props }: ComponentProps<'pre'> & { node?: unknown }) {
+  const { children } = props;
+  if (isValidElement<ComponentProps<'code'>>(children) && children.props.className === 'language-mermaid') {
+    return <Diagram text={String(children.props.children).trim()} />;
+  }
   return <pre tabIndex={0} {...props} />;
 }
 

@@ -1,0 +1,37 @@
+.diagram {
+  --mermaid-background: var(--bg-elev);
+  --mermaid-primaryColor: color-mix(in srgb, var(--accent) 16%, var(--bg-elev));
+  --mermaid-primaryTextColor: var(--text);
+  --mermaid-primaryBorderColor: var(--accent);
+  --mermaid-nodeTextColor: var(--text);
+  --mermaid-textColor: var(--text);
+  --mermaid-titleColor: var(--text);
+  --mermaid-lineColor: var(--text-dim);
+  --mermaid-edgeLabelBackground: var(--bg-elev);
+  --mermaid-rowOdd: var(--bg-elev);
+  --mermaid-rowEven: var(--bg-hover);
+  --mermaid-clusterBkg: var(--bg);
+  --mermaid-clusterBorder: var(--border-strong);
+}
+
+.canvas {
+  overflow-x: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-wrap: normal;
+}
+
+.canvas svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+.diagram summary {
+  width: fit-content;
+  padding-block: 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+}

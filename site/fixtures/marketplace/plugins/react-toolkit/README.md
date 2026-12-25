@@ -13,6 +13,15 @@ See the [refactoring guide](docs/guide.md) and the diagram:
 
 ![Refactoring steps](docs/steps.png)
 
+## How it works
+
+```mermaid
+flowchart LR
+  A[Audit] -->|problems| B{Large component?}
+  B -->|yes| C[Split it]
+  B -->|no| D[Fix in place]
+```
+
 ## Usage
 
 ```bash
