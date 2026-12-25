@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { writeStorage } from './storage';
 
 export type Theme = 'dark' | 'light';
 
@@ -13,12 +14,4 @@ export function useTheme(): [Theme, () => void] {
     setTheme(next);
   };
   return [theme, toggle];
-}
-
-export function writeStorage(key: string, value: string) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    return;
-  }
 }

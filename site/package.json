@@ -12,7 +12,8 @@
     "build": "node ../scripts/build-catalog.mjs && npm run typecheck && vite build && node scripts/write-routes.mjs dist",
     "build:fixtures": "node scripts/build-fixtures.mjs --dist marketplace empty",
     "preview": "node tests/server.mjs dist 4170",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:fixtures && node --test \"tests/*.test.ts\" && playwright test"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

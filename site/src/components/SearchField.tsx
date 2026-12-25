@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useNavigationType } from 'react-router';
+import { useLayoutEffect, useState } from 'react';
+import { useLocation, useMatch, useNavigate, useNavigationType } from 'react-router';
 import styles from './SearchField.module.css';
 import { SearchIcon } from './icons';
 
@@ -15,12 +15,12 @@ export function SearchField({ id, placeholder, large = false }: Props) {
   const location = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
-  const isSearch = location.pathname === '/search';
+  const isSearch = useMatch('/search') !== null;
   const query = isSearch ? (new URLSearchParams(location.search).get('q') ?? '') : '';
   const [text, setText] = useState(query);
   const isOwnChange = navigationType !== 'POP' && location.state?.typedIn === id;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOwnChange) setText(query);
   }, [location.key, isOwnChange, query]);
 
@@ -30,7 +30,7 @@ export function SearchField({ id, placeholder, large = false }: Props) {
     else params.delete('q');
     navigate(
       { pathname: '/search', search: params.toString() },
-      { replace: isSearch, state: { typedIn: id } },
+      { replace: isSearch, flushSync: true, state: { typedIn: id } },
     );
   }
 

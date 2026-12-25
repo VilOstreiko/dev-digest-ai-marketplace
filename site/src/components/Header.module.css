@@ -54,6 +54,25 @@
   max-width: 520px;
 }
 
+.palette,
+.bundle {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font: 12px/1 var(--mono);
+  white-space: nowrap;
+}
+
+.bundle {
+  font-family: var(--sans);
+}
+
 .icon,
 .searchLink {
   display: grid;
@@ -68,9 +87,12 @@
   color: var(--text-dim);
 }
 
+.palette:hover,
+.bundle:hover,
 .icon:hover,
 .searchLink:hover {
   background: var(--bg-hover);
+  text-decoration: none;
 }
 
 .searchLink {

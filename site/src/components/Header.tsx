@@ -1,11 +1,15 @@
 import { Link } from 'react-router';
+import { useBundle } from '../lib/bundle';
 import { REPOSITORY_URL } from '../lib/site';
 import { useTheme } from '../lib/theme';
 import styles from './Header.module.css';
 import { GitHubIcon, SearchIcon } from './icons';
 import { SearchField } from './SearchField';
 
-export function Header() {
+const PALETTE_KEYS = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+
+export function Header({ onOpenPalette }: { onOpenPalette: () => void }) {
+  const bundle = useBundle();
   const [theme, toggleTheme] = useTheme();
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
@@ -25,10 +29,17 @@ export function Header() {
         <SearchIcon />
         <span className="visually-hidden">Search</span>
       </Link>
+      <button type="button" className={styles.palette} onClick={onOpenPalette}>
+        {PALETTE_KEYS}
+        <span className="visually-hidden">, open the command palette</span>
+      </button>
       <button type="button" className={styles.icon} onClick={toggleTheme}>
         <span aria-hidden="true">{theme === 'dark' ? '☾' : '☀'}</span>
         <span className="visually-hidden">Switch to the {nextTheme} theme</span>
       </button>
+      <Link to="/bundle" className={styles.bundle}>
+        Bundle ({bundle.length})
+      </Link>
       <a href={REPOSITORY_URL} className={styles.github}>
         <span className={styles.githubText}>GitHub ↗</span>
         <GitHubIcon />
