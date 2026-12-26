@@ -129,7 +129,7 @@ If your project keeps specs or plans elsewhere, name the path in the prompt. The
 
 | Status | Meaning |
 | :- | :- |
-| Spec `draft` → `approved` → `implemented` | only you approve; `superseded by` marks a replaced spec |
+| Spec `draft` → `approved` → `implemented` | only you approve, and only when every mandatory requirement has an acceptance criterion; `superseded by` marks a replaced spec |
 | Plan `READY` | complete, waiting for your approval |
 | Plan `NEEDS_DECISION`, `NEEDS_CLARIFICATION`, `NEEDS_RESEARCH` | the planner needs an answer |
 | Plan `BLOCKED` | the spec is missing, not approved or contradictory |
@@ -188,10 +188,11 @@ The hook is a safety net against mistakes, not a sandbox: code that an agent run
 - The bundled technology skills are for TypeScript. In other languages the agents follow your project's rules.
 - Agents do not open a browser. What only a person can see ends up on your list.
 - The agents write no documentation and keep no change log for your project.
+- Updating the plugin or going back to an older version does not touch your project. Specs, plans, code and commits that the agents made stay as they are; undo them with git.
 
 ## Evals
 
-The plugin has seven cases in `evals/`. Six check that a stage refuses to guess, and one that the planner turns an approved spec into a complete plan. Run them from the root of a clone of this repository. The target is the `plugins` folder, so that the dependencies load too:
+The plugin has eight cases in `evals/`. Seven check that a stage refuses to guess or to skip a requirement, and one that the planner turns an approved spec into a complete plan. Run them from the root of a clone of this repository. The target is the `plugins` folder, so that the dependencies load too:
 
 ```bash
 claude plugin eval plugins --eval-dir sdd-engineering/evals --scaffold --runs 1 --ablation none --max-cost-usd 10 --allow-tools Write Edit Bash
