@@ -2,6 +2,11 @@
 
 Versions follow [SemVer](https://semver.org). The newest release is first.
 
+## 1.0.3 (2026-12-26)
+
+- `spec-creator` no longer repeats rules that its skills already hold. Its behaviour is the same.
+- A seventh eval checks a complete plan, and the `spec-creator` eval also checks the quality of the spec.
+
 ## 1.0.2 (2026-12-25)
 
 - The README explains how to turn on auto-update.

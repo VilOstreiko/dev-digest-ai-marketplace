@@ -191,7 +191,7 @@ The hook is a safety net against mistakes, not a sandbox: code that an agent run
 
 ## Evals
 
-The plugin has six cases in `evals/`; each checks that a stage refuses to guess. Run them from the root of a clone of this repository. The target is the `plugins` folder, so that the dependencies load too:
+The plugin has seven cases in `evals/`. Six check that a stage refuses to guess, and one that the planner turns an approved spec into a complete plan. Run them from the root of a clone of this repository. The target is the `plugins` folder, so that the dependencies load too:
 
 ```bash
 claude plugin eval plugins --eval-dir sdd-engineering/evals --scaffold --runs 1 --ablation none --max-cost-usd 10 --allow-tools Write Edit Bash
