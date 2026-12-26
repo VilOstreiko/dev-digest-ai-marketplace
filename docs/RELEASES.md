@@ -16,15 +16,11 @@ While a plugin is at `0.x`, a MINOR release may break things. Move to `1.0.0` wh
 
 ## Release a plugin
 
-1. Raise `version` in `plugin.json`, add the version, its date and the changes to the top of the plugin's `CHANGELOG.md`, and merge the pull request. Users can get the new version from this moment.
-2. Tag the merged commit from an up-to-date `master`:
+Raise `version` in `plugin.json`, add the version, its date and the changes to the top of the plugin's `CHANGELOG.md`, and merge the pull request. Users can get the new version from this moment.
 
-   ```bash
-   git switch master && git pull --ff-only
-   claude plugin tag plugins/my-plugin --push
-   ```
+After the merge, the `Release tags` workflow tags every plugin version that has no tag yet, such as `my-plugin--v1.2.0`. Tags make rollback easy, and [version ranges in dependencies](PLUGIN-GUIDELINES.md#other-plugins) need them. Never move or reuse a tag.
 
-This creates and pushes a tag such as `my-plugin--v1.2.0`. Tags make rollback easy, and [version ranges in dependencies](PLUGIN-GUIDELINES.md#other-plugins) need them. Never move or reuse a tag.
+If the workflow failed, run it again from the **Actions** tab. To see which tags are missing, run `node scripts/tag-releases.mjs` on an up-to-date `master`.
 
 ## Roll back a release
 
@@ -39,7 +35,7 @@ For example, to undo `1.3.0` and return to `1.2.0`:
    ```
 
 2. Set `version` to `1.3.1` in `plugin.json`.
-3. Open a pull request titled `fix(my-plugin): roll back to 1.2.0`, merge it and tag it.
+3. Open a pull request titled `fix(my-plugin): roll back to 1.2.0` and merge it.
 
 If the release was harmful, also tell users to update right away, because auto-update is off by default.
 
