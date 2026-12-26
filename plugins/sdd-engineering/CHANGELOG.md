@@ -2,6 +2,11 @@
 
 Versions follow [SemVer](https://semver.org). The newest release is first.
 
+## 1.1.0 (2026-12-26)
+
+- `spec-creator` does not finish or approve a spec while a mandatory requirement has no acceptance criterion. It names the requirement instead.
+- An eighth eval checks this. Existing specs keep working; an approved spec is not checked again.
+
 ## 1.0.3 (2026-12-26)
 
 - `spec-creator` no longer repeats rules that its skills already hold. Its behaviour is the same.

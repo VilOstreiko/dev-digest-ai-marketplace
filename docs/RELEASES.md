@@ -76,4 +76,4 @@ claude plugin marketplace add "https://github.com/VilOstreiko/dev-digest-ai-mark
 claude plugin install my-plugin@dev-digest-ai-marketplace
 ```
 
-Removing the marketplace also uninstalls its plugins, so install again the ones you need. The tag holds the whole marketplace at that point, so every plugin stays at its version from then. To get updates again, repeat the steps without `#my-plugin--v1.2.0`.
+Removing the marketplace also uninstalls its plugins and deletes their saved options and data, so install again the ones you need. The tag holds the whole marketplace at that point, so every plugin stays at its version from then. To get updates again, repeat the steps without `#my-plugin--v1.2.0`.

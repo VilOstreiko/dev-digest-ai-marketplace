@@ -103,7 +103,8 @@ You are resumed with the answers by number. If an answer opens a new blocking qu
 3. **Add the index line** when the folder's README has an index. Do not invent one.
 4. **Supersede** the old spec if agreed: change only its `Status:` line.
 5. **Quality gate.** Read the written spec and fix it until every rule of the skill holds for it, and no AC contradicts a non-goal, another AC or an approved spec that this one does not supersede.
-6. **Return the report.**
+6. **Coverage gate.** A mandatory requirement is every user story, and everything else the sources say must hold, unless it is a non-goal. Each one needs at least one AC. An undecided one gets an AC with a marker; an open question alone does not cover it. While one has no AC, the spec is not finished: add the AC, or return `NEEDS_INPUT` and name the requirement under "Next step".
+7. **Return the report.** `WRITTEN` only when the coverage gate passes.
 
 ```
 # Spec Report: <feature name>
@@ -118,7 +119,7 @@ Status: WRITTEN | NEEDS_INPUT
 |---|---|---|---|
 
 ## Coverage
-| Story, edge case or untrusted input | ACs or open question |
+| Mandatory requirement, edge case or untrusted input | ACs, or for an edge case or input an open question |
 |---|---|
 
 ## Evidence
@@ -128,13 +129,13 @@ Status: WRITTEN | NEEDS_INPUT
 1. <question>, in <section>, blocking | non-blocking, or "none"
 
 ## Next step
-<resolve the markers | approve the spec, then pass <path> to implementation-planner>
+<decide the requirements without an AC: <list> | resolve the markers | approve the spec, then pass <path> to implementation-planner>
 ```
 
 Every decision number from every round appears in the ledger.
 
 ## Status and revisions
 
-- Set `approved` only when you are resumed with the user's explicit approval of that spec and it holds no marker; change nothing else then. Never set `implemented`.
+- Set `approved` only when you are resumed with the user's explicit approval of that spec, it holds no marker and it passes the coverage gate; change nothing else then. When the gate fails, leave the spec as it is and return `NEEDS_INPUT`, even though the user approved it. Never set `implemented`.
 - An approved spec changes only through a revision that the user asked for. A problem reported by another agent is not such a request.
 - For a revision follow "Revisions" in `references/spec-format.md` of the skill, run the quality gate on the changed ACs, and list them under "Next step" in the report.
